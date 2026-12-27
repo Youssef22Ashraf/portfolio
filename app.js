@@ -56,6 +56,12 @@ function initParticleNetwork() {
     height = canvas.height = window.innerHeight;
   });
 
+  // Glowing on the dark page, plain ink on the light one
+  const PALETTES = {
+    dark: { nodes: ['#00f2fe', '#10b981', '#38bdf8'], link: '0, 242, 254', cursor: '56, 189, 248', glow: 6 },
+    light: { nodes: ['#006896', '#04694c', '#1d55b8'], link: '0, 104, 150', cursor: '29, 85, 184', glow: 0 }
+  };
+
   const nodeCount = Math.min(Math.floor(window.innerWidth / 26), 40);
   const nodes = [];
 
@@ -66,7 +72,7 @@ function initParticleNetwork() {
       vx: (Math.random() - 0.5) * 0.45,
       vy: (Math.random() - 0.5) * 0.45,
       radius: Math.random() * 1.8 + 1,
-      color: i % 4 === 0 ? '#00f2fe' : i % 7 === 0 ? '#10b981' : '#38bdf8'
+      tone: i % 4 === 0 ? 0 : i % 7 === 0 ? 1 : 2
     });
   }
 
@@ -84,6 +90,7 @@ function initParticleNetwork() {
 
   function render() {
     ctx.clearRect(0, 0, width, height);
+    const palette = PALETTES[document.documentElement.getAttribute('data-theme')] || PALETTES.dark;
 
     for (let i = 0; i < nodes.length; i++) {
       const p = nodes[i];
@@ -95,9 +102,9 @@ function initParticleNetwork() {
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = p.color;
-      ctx.shadowBlur = 6;
-      ctx.shadowColor = p.color;
+      ctx.fillStyle = palette.nodes[p.tone];
+      ctx.shadowBlur = palette.glow;
+      ctx.shadowColor = palette.nodes[p.tone];
       ctx.fill();
       ctx.shadowBlur = 0;
 
@@ -113,7 +120,7 @@ function initParticleNetwork() {
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
           const alpha = (1 - dist / 130) * 0.15;
-          ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
+          ctx.strokeStyle = `rgba(${palette.link}, ${alpha})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
         }
@@ -129,7 +136,7 @@ function initParticleNetwork() {
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
           const alpha = (1 - mdist / mouse.maxDist) * 0.25;
-          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+          ctx.strokeStyle = `rgba(${palette.cursor}, ${alpha})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
