@@ -14,6 +14,8 @@
 - **Category Filterable Tech Arsenal**: Filter between Cloud & Orchestration, CI/CD & Automation, Observability & Reliability, and Scripting & Data.
 - **Full Printable Executive Resume Modal**: Complete with a 1-click **Print / Save PDF** button.
 - **Instant Clipboard Actions**: 1-click email & phone copying with toast feedback.
+- **Certificate Gallery**: Filterable cards that open each certificate full size, with its description, credential ID, and the issuer's verification link where one exists.
+- **Links Hub (`/links`)**: A single page with every profile and contact link, ready for a social media bio.
 - **Vercel Zero-Config Deployment**: Optimized with security headers, clean URLs, and static asset caching in `vercel.json`.
 
 ---
@@ -72,6 +74,8 @@ portfolio/
 ├── index.html        # Semantic HTML5 structure with SEO & OG tags
 ├── style.css         # Modern dark cyber theme, glassmorphism & responsive layout
 ├── app.js            # Particle canvas, terminal simulator, modals & counters
+├── links.html        # Link-in-bio page (served at /links)
+├── assets/           # Portrait, social preview, and certificate images
 ├── vercel.json       # Vercel deployment headers and cache control
 ├── README.md         # Deployment & documentation guide
 └── v0-prompt.md      # Master prompt for v0.dev (optional)
@@ -82,6 +86,7 @@ portfolio/
 ## 📬 Contact & Credentials
 
 - **Email**: [youssef.ashraf.elnaggar@gmail.com](mailto:youssef.ashraf.elnaggar@gmail.com)
-- **Phone**: +20 01026735485
+- **Business WhatsApp**: +20 104 490 7144
+- **Phone**: +20 102 673 5485
 - **Location**: 6th October, Giza, Egypt
 - **Education**: Nile University — B.Sc. in Computer Science (GPA: 3.95 / 4.00, Highest Honors)

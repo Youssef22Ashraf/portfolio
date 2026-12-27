@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initLanguage();
   initResumeTabs();
+  initCertificates();
 });
 
 /* ==========================================================================
@@ -241,6 +242,8 @@ function initTerminal() {
     help: `Available simulated commands:
   • <span class="highlight">skills</span>       - List cloud infrastructure & automation capabilities
   • <span class="highlight">projects</span>     - Display flagship deployed case studies
+  • <span class="highlight">experience</span>   - Show work history, newest first
+  • <span class="highlight">certs</span>        - List certificates and awards
   • <span class="highlight">kubectl</span>      - Run Kubernetes inspection ('kubectl get pods')
   • <span class="highlight">docker</span>       - View container optimization stats ('docker stats')
   • <span class="highlight">metrics</span>      - High-impact engineering numbers
@@ -261,7 +264,10 @@ function initTerminal() {
   • Monitoring: Prometheus, Grafana, Sentry APM, ELK Stack, PromQL
   • Languages: Go (Golang), Python, Bash Scripting, TypeScript, JavaScript, SQL`,
 
-    projects: `[FLAGSHIP ARCHITECTED CASE STUDIES]
+    projects: `[IN DEVELOPMENT]
+  • Technology 92 Desk: bilingual multi-tenant helpdesk (Next.js, TypeScript, Laravel)
+
+[FLAGSHIP ARCHITECTED CASE STUDIES]
   1. Workplace Assessment & Live Proctoring Platform (Client: Mofarreh Group)
      - Socket.IO auditing, React 19 & Express in Alpine Docker, deployed to Railway with Sentry.
   2. AI-driven Energy Optimization Framework (Nile University Graduation Project)
@@ -270,6 +276,23 @@ function initTerminal() {
      - AWS EKS, Terraform IaC, Jenkins on EC2 via Ansible, KubeSeal, Prometheus & Grafana.
   4. High-Performance Go Microservice with Redis & Kubernetes (DEPI Program)
      - 97.5% image size cut (1GB -> 24.5MB), StatefulSets, Persistent Volume Claims.`,
+
+    experience: `[WORK HISTORY]
+  12/2026 - Present   Technical Support Engineer, Technology 92 (Riyadh, remote)
+  03/2025 - 05/2025   DevOps Engineer Intern, STEM Entrepreneurship Center
+  07/2024 - 09/2024   DevOps Engineer Intern, Valeo
+  08/2023 - 09/2023   Software & Process Automation Intern, Valeo`,
+
+    certs: `[CERTIFICATES & AWARDS]
+  • DEPI DevOps Engineer (MCIT)
+  • Valeo: DevOps Engineer Internship
+  • Route Up: System Design | Route Academy: DevOps Diploma (in progress)
+  • KodeKloud: Docker, Fundamentals of DevOps, 12 Factor App, DevOps Pre-Requisite
+  • ITI Mahara-Tech: Database Fundamentals
+  • EF SET English: C1 Advanced (63/100)
+  • Nile University: Dean's Honor (Spring 2024)
+  • Nile University Research Forum: 1st place (2025), 4th place (2024)
+  See the Certifications section to view each one.`,
 
     'kubectl get pods': `NAME                                READY   STATUS    RESTARTS   AGE    IP
 pod/proctoring-api-7b89f478-xd9q2   1/1     Running   0          4d2h   10.244.1.42
@@ -291,21 +314,24 @@ c991823d14e0   proctor-node-app   0.85%     44.6MiB / 2.00GiB     2.18%     65MB
   ★ 80% decrease in repository sync errors via Ansible playbooks & Nexus
   ★ 3.95 / 4.00 Cumulative GPA (Graduated with Highest Honors from Nile University)`,
 
-    'open resume': () => { window.open('Youssef-Ashraf-Resume.pdf?v=2.7', '_blank'); return '✓ Opened official resume PDF in a new browser tab.'; },
+    'open resume': () => { window.open('Youssef-Ashraf-Resume.pdf?v=3.0', '_blank'); return '✓ Opened official resume PDF in a new browser tab.'; },
     'cat resume.txt': `========================================================================
 YOUSSEF ASHRAF ELNAGGAR | DEVOPS & CLOUD INFRASTRUCTURE ENGINEER
 ========================================================================
-Availability: Available for Immediate Full-Time Employment
+Current role: Technical Support Engineer @ Technology 92 (Cloud Solutions), 12/2026 - Present
+Military status: Completed, December 2026
 Location: 6th October, Giza / Cairo, Egypt
 Education: Nile University, B.Sc. in Computer Science (GPA: 3.95/4.00 - Highest Honors)
-Experience: DevOps Intern @ Valeo | DevOps Intern @ STEM Center | Valeo Automation
-Certifications: DEPI DevOps Diploma (MCIT), KodeKloud, Valeo GISACC, Dean's Honors
+Previous experience: DevOps Intern @ Valeo | DevOps Intern @ STEM Center | Valeo Automation
+Courses: Route Academy DevOps Diploma (in progress), DEPI DevOps (MCIT), KodeKloud
+Languages: Arabic (native), English (professional, EF SET C1)
 Email: youssef.ashraf.elnaggar@gmail.com | Phone: 01026735485
 [DOWNLOAD OFFICIAL PDF]: Click top button or type 'open resume'`,
 
     contact: `[DIRECT CONTACT DETAILS]
   • Email:    youssef.ashraf.elnaggar@gmail.com
-  • Phone:    +20 01026735485 (Available on WhatsApp)
+  • Business WhatsApp: +20 104 490 7144
+  • Phone:    +20 102 673 5485 (Available on WhatsApp)
   • Location: 6th October, Giza, Egypt (Open to Remote & Relocation)
   • LinkedIn: https://www.linkedin.com/in/youssef-ashraf-el-naggar/
   • GitHub:   https://github.com/Youssef22Ashraf`,
@@ -450,7 +476,8 @@ function initModals() {
         rect.left <= event.clientX &&
         event.clientX <= rect.left + rect.width
       );
-      if (!isInDialog) {
+      // Keyboard-activated clicks report 0,0, so only react to the dialog itself
+      if (event.target === dialog && !isInDialog) {
         dialog.close();
       }
     });
@@ -613,10 +640,10 @@ const TRANSLATIONS = {
   "nav-recommendations": "<span class=\"nav-num\">06</span>Endorsements",
   "nav-cli": "<span class=\"cmd-icon\">&gt;_</span> CLI",
   "nav-hire": "Hire Me",
-  "hero-pulse": "<span class=\"pulse-dot\"></span> Open to Work &bull; DevOps &bull; Cairo, Egypt",
+  "hero-pulse": "<span class=\"pulse-dot\"></span> Technical Support Engineer @ Technology 92 &bull; Giza, Egypt",
   "hero-gpa": "Highest Honors (GPA 3.95/4.00)",
   "hero-title": "Scaling Resilient Cloud Infrastructure with <span class=\"gradient-text\">Zero Downtime</span> &amp; Precision Automation.",
-  "hero-subtitle": "I’m <strong>Youssef Ashraf ElNaggar</strong> &mdash; a <strong>DevOps &amp; Cloud Infrastructure Engineer</strong> graduated with Highest Honors from Nile University. Experienced at <strong>Valeo</strong> and <strong>DEPI (MCIT)</strong>, I engineer automated CI/CD pipelines, container orchestration, and declarative infrastructure with high operational excellence.",
+  "hero-subtitle": "I’m <strong>Youssef Ashraf ElNaggar</strong> &mdash; a <strong>DevOps &amp; Cloud Infrastructure Engineer</strong> graduated with Highest Honors from Nile University. I support Laravel deployments, AWS services, and server operations at <strong>Technology 92</strong>, and previously automated CI/CD at <strong>Valeo</strong>, building pipelines, container orchestration, and declarative infrastructure.",
   "hero-btn-resume": "View Official Résumé (PDF) ↗",
   "hero-btn-preview": "Modal Preview",
   "hero-btn-download": "Download PDF",
@@ -626,16 +653,16 @@ const TRANSLATIONS = {
   "hero-stat-4-label": "Cumulative GPA (Highest Honors)",
   "about-tag": "01 // ENGINEERING PROFILE",
   "about-title": "Bridging Development &amp; Cloud Operations",
-  "about-desc": "With hands-on experience at industry leaders like <strong>Valeo</strong>, government initiatives like <strong>DEPI (MCIT)</strong>, and highest academic honors from Nile University, I turn manual deployments into deterministic, observable, automated cloud platforms.",
+  "about-desc": "With hands-on experience at <strong>Technology 92</strong> and <strong>Valeo</strong>, training through <strong>DEPI (MCIT)</strong>, and highest academic honors from Nile University, I turn manual deployments into deterministic, observable, automated cloud platforms.",
   "bento-role": "DevOps &amp; Cloud Infrastructure Engineer",
   "bento-based-lbl": "Based in",
   "bento-based-val": "6th October, Giza / Cairo, Egypt",
   "bento-edu-lbl": "Education",
   "bento-edu-val": "Nile University (Class of 2025)",
   "bento-lang-lbl": "Languages",
-  "bento-lang-val": "Arabic (Native) &bull; English (Fluent)",
-  "bento-avail-lbl": "Availability",
-  "bento-avail-val": "Immediate Full-Time Hire",
+  "bento-lang-val": "Arabic (Native) &bull; English (Professional, EF SET C1)",
+  "bento-avail-lbl": "Military status",
+  "bento-avail-val": "Completed (December 2026)",
   "bento-acad-title": "Nile University &mdash; Highest Honors",
   "pillar-1-title": "Cloud &amp; Kubernetes Architecture",
   "pillar-2-title": "CI/CD &amp; Infrastructure as Code",
@@ -679,7 +706,6 @@ const TRANSLATIONS = {
   "lab-2-title": "Kubernetes Manifests &amp; Cluster Architecture",
   "lab-2-desc": "Production-patterned K8s manifests covering Deployments, StatefulSets, PersistentVolumeClaims, Ingress routing, ConfigMaps, Secrets, and RBAC security models.",
   "lab-3-tag": "Scripting &bull; Process Automation",
-  "lab-3-badge": "Valeo Automation",
   "lab-3-title": "Enterprise Automation &amp; Metrics Dashboard",
   "lab-3-desc": "Automated internal reporting, analytical gauge models, and task health tracking scripts saving team leads 4+ hours per week on manual project monitoring.",
   "exp-tag": "03 // CAREER MILESTONES",
@@ -757,22 +783,19 @@ const TRANSLATIONS = {
   "skill-16-desc": "Socket.IO real-time supervisors, Express REST APIs, modern web interfaces.",
   "certs-tag": "05 // CREDENTIALS &amp; RECOGNITION",
   "certs-title": "Certifications &amp; Honors",
-  "certs-desc": "Recognized for technical competence, government training programs, and academic excellence.",
+  "certs-desc": "Select a certificate to see it full size. Where the issuer offers online verification, the link goes straight to their page.",
   "cert-valeo-org": "Valeo &bull; GISACC Department",
   "cert-valeo-title": "DevOps Engineer Internship Certificate",
-  "cert-valeo-desc": "Awarded for successfully executing CI/CD automation, Ansible standardization across 200+ machines, and Docker containerization during Summer 2024.",
+  "cert-valeo-desc": "Awarded for completing Valeo’s Summer Internship Program. My work covered CI/CD automation, Ansible across 200+ machines, and Docker builds.",
   "cert-depi-org": "Egyptian Ministry of Communications &amp; IT",
-  "cert-depi-title": "DEPI DevOps Engineering Diploma",
-  "cert-depi-desc": "Intensive practical training program in AWS, Kubernetes, Terraform IaC, Jenkins, Ansible, and Prometheus/Grafana monitoring.",
+  "cert-depi-title": "DEPI DevOps Engineer Certificate",
+  "cert-depi-desc": "Digital Egypt Pioneers Program. Hands-on training in AWS, Docker, Kubernetes, Ansible, Terraform, Jenkins, and Prometheus/Grafana.",
   "cert-kk-org": "KodeKloud",
   "cert-kk-title": "Fundamentals of DevOps",
-  "cert-kk-desc": "Mastery of DevOps culture, continuous delivery pipelines, LEAN infrastructure practices, and cloud automation metrics.",
-  "cert-dean-org": "Nile University &bull; Dean's Honor",
-  "cert-dean-title": "Dean's List Academic Excellence Certificate",
-  "cert-dean-desc": "Awarded by Dr. Ahmed El-Mahdy, Dean of the School of Information Technology and Computer Science, for top semester academic distinction.",
-  "cert-photo-org": "Nile University &bull; Dean School of Business",
-  "cert-photo-title": "1st Place Winner &mdash; Photography Competition",
-  "cert-photo-desc": "Special award from Dr. Hassan Aly recognizing creative eye, precision, and visual composition excellence.",
+  "cert-kk-desc": "A strong foundation in DevOps principles, automation, LEAN practices, and key metrics.",
+  "cert-dean-org": "Nile University &bull; School of ITCS",
+  "cert-dean-title": "Dean’s Honor for Outstanding Academic Achievement",
+  "cert-dean-desc": "Awarded by Dr. Ahmed El Mahdy, Dean of the School of Information Technology and Computer Science, for the Spring 2024 semester.",
   "recs-tag": "06 // PROFESSIONAL ENDORSEMENTS",
   "recs-title": "Recommendations from Leaders &amp; Engineers",
   "recs-desc": "Direct feedback from managers, startup co-founders, university faculty, and senior engineering colleagues on LinkedIn.",
@@ -799,7 +822,109 @@ const TRANSLATIONS = {
   "contact-phone-title": "Phone &amp; WhatsApp",
   "contact-loc-title": "Location &amp; Relocation",
   "contact-loc-val": "6th October, Giza / Cairo, Egypt &bull; Open to Onsite, Hybrid, Remote &amp; Relocation",
-  "view-full-resume-btn": "View Official Résumé (PDF)"
+  "view-full-resume-btn": "View Official Résumé (PDF)",
+  "bento-now": "Now: Technical Support Engineer at Technology 92 (Cloud Solutions), Riyadh, remote.",
+  "proj-live": "Live site ↗",
+  "exp-0-b1": "Support company employees with login and system access issues, and report faults to the responsible team with <strong>clear, prioritized summaries</strong>.",
+  "exp-0-b2": "Monitor servers, networks, and VPN connectivity, and triage application exceptions in <strong>Laravel Nightwatch</strong> by user impact, environment, and business priority.",
+  "exp-0-b3": "Support Laravel deployments, <strong>AWS</strong> services, and server management through <strong>Laravel Forge</strong>; caught a missing database migration on staging before release.",
+  "exp-0-b4": "Investigated UI/UX and operational issues across the company website and admin dashboard, and delivered a <strong>written improvement report</strong> with prioritized recommendations.",
+  "exp-0-role": "Technical Support Engineer",
+  "exp-0-comp": "Technology 92 (Cloud Solutions) &bull; Riyadh, KSA (Remote)",
+  "exp-0-date": "12/2026 &ndash; Present",
+  "res-1": "Smaller Go service image, from 1 GB to 24.5 MB",
+  "res-1-src": "Go + Redis repository ↗",
+  "res-2": "Machines kept reachable over persistent, secure SSH",
+  "res-2-src": "Valeo, 2024 ↑",
+  "res-3": "Fewer repository sync errors, using Ansible and Nexus",
+  "res-3-src": "Valeo, 2024 ↑",
+  "res-4": "Faster debugging and triage after standardizing CI roles",
+  "res-4-src": "Valeo, 2024 ↑",
+  "res-5": "Less manual intervention in multi-OS Docker builds",
+  "res-5-src": "Valeo, 2024 ↑",
+  "res-6": "Less manual reporting, saving team leads 4+ hours a week",
+  "res-6-src": "PM-Organizer repository ↗",
+  "res-title": "Results in numbers",
+  "res-desc": "Each figure links to the role or repository behind it.",
+  "cert-view": "View certificate",
+  "cert-verify": "Verify ↗",
+  "cert-routedip-org": "Route Academy",
+  "cert-routedip-title": "DevOps Diploma (In Progress)",
+  "cert-routedip-desc": "6-month hands-on program in Linux, Docker, Kubernetes, Helm, AWS, Terraform, CI/CD, GitOps, and DevSecOps.",
+  "cert-route-org": "Route Up",
+  "cert-route-title": "System Design: Building Scalable Systems",
+  "cert-route-desc": "Mini-course on designing scalable systems, completed with its lessons, practical exercises, and final quiz.",
+  "cert-kkdocker-org": "KodeKloud",
+  "cert-kkdocker-title": "Docker Training Course for the Absolute Beginner",
+  "cert-kkdocker-desc": "Docker essentials: running containers, building images, networking, storage, and Docker Compose.",
+  "cert-kk12-org": "KodeKloud",
+  "cert-kk12-title": "12 Factor App",
+  "cert-kk12-desc": "The twelve-factor method for building portable, scalable, cloud-native applications.",
+  "cert-kkpre-org": "KodeKloud",
+  "cert-kkpre-title": "DevOps Pre-Requisite Course",
+  "cert-kkpre-desc": "The groundwork for DevOps tooling: Linux, networking, and application basics.",
+  "cert-iti-org": "ITI &bull; Mahara-Tech",
+  "cert-iti-title": "Database Fundamentals",
+  "cert-iti-desc": "Course from the Information Technology Institute platform covering core database concepts.",
+  "cert-efset-org": "EF SET",
+  "cert-efset-title": "English Certificate: C1 Advanced",
+  "cert-efset-desc": "Overall score 63/100. Listening 67 (C1 Advanced) and Reading 58 (B2 Upper Intermediate).",
+  "cert-ugrf25-org": "Nile University &bull; 19th Undergraduate Research Forum",
+  "cert-ugrf25-title": "1st Place Winner: Multi-Client Chat Application",
+  "cert-ugrf25-desc": "First place at the forum, won with a team of five for a multi-client chat application.",
+  "cert-ugrf24-org": "Nile University &bull; 17th Undergraduate Research Forum",
+  "cert-ugrf24-title": "4th Place Winner: Linear Algebra in Digital Image Processing",
+  "cert-ugrf24-desc": "Fourth place, won with a team of six for research on the role of linear algebra in digital image processing.",
+  "cf-all": "All",
+  "cf-devops": "DevOps &amp; Cloud",
+  "cf-software": "Software &amp; Systems",
+  "cf-honors": "Awards &amp; Honors",
+  "cf-language": "Languages",
+  "cert-prev": "Previous",
+  "cert-next": "Next",
+  "cert-open": "Open full size ↗",
+  "contact-badge": "<span class=\"pulse-dot\"></span> Open to DevOps &amp; Cloud Opportunities",
+  "contact-sub": "I currently support cloud operations at Technology 92 and I’m interested in DevOps &amp; Cloud Infrastructure roles. If you have an open position, infrastructure to optimize, or a CI/CD pipeline to discuss, get in touch.",
+  "footer-links": "All my links",
+  "lk-pitch": "I automate deployments, run cloud infrastructure, and keep systems observable.",
+  "lk-portfolio": "View my portfolio",
+  "lk-wa": "Message me on WhatsApp",
+  "lk-cv": "Download my CV (PDF)",
+  "lk-pro": "Professional",
+  "lk-work": "Selected work",
+  "lk-exam": "Assessment &amp; Proctoring Platform (live)",
+  "lk-eks": "Microservices on AWS EKS",
+  "lk-go": "Go + Redis on Kubernetes",
+  "lk-certs": "Certificates &amp; awards",
+  "lk-contact": "Contact",
+  "extra-photo-title": "Creative eye",
+  "extra-photo-desc": "1st place in Nile University’s photography competition (08/2023), for visual composition and precision.",
+  "extra-teach-title": "Teaching &amp; communication",
+  "extra-teach-desc": "Ran practical workshops on containers, Git branching, and CI/CD at the STEM Entrepreneurship Center.",
+  "extra-team-title": "Teamwork",
+  "extra-team-desc": "Won 1st place (2025) and 4th place (2024) at Nile University’s research forum, both as part of a team.",
+  "extra-title": "Beyond Engineering",
+  "extra-desc": "The creative and people skills I bring along with the technical ones.",
+  "contact-biz-title": "Business WhatsApp",
+  "proj-0-badge": "Technology 92 &bull; In development",
+  "proj-0-date": "12/2026 &ndash; Present",
+  "proj-0-title": "Technology 92 Desk: Multi-Tenant Helpdesk",
+  "proj-0-summary": "A bilingual support ticketing system that lets each company run its own departments, agents, and response deadlines. I build the frontend and test the product as part of a small engineering team.",
+  "proj-0-h1": "Built the ticket list, drag-and-drop stages board, ticket page, dashboard, and settings",
+  "proj-0-h2": "Arabic (RTL) and English, in light and dark themes, on desktop and mobile",
+  "proj-0-h3": "Added tested backend features: deadline warnings, role permissions, and time tracking",
+  "proj-0-private": "Private company project",
+  "proj-1-h4": "GitHub Actions CI with tests, a Docker build, and a Trivy image scan",
+  "lab-4-tag": "CI/CD &bull; Kubernetes",
+  "lab-4-title": "Flask App from Commit to Kubernetes",
+  "lab-4-desc": "A GitHub Actions pipeline that runs Pytest, builds and pushes the Docker image, then deploys to a local Kubernetes cluster through a self-hosted runner.",
+  "lab-5-tag": "Python &bull; Docker",
+  "lab-5-title": "CSV Currency Validator",
+  "lab-5-desc": "A command-line tool with no external dependencies that rejects incomplete rows and unsupported currencies, then writes a JSON report. It runs as a non-root user and has a unit test suite.",
+  "lab-6-tag": "Data Analysis",
+  "lab-6-title": "Electricity Consumption Analysis",
+  "lab-6-desc": "Team research on half-hourly smart meter data, comparing seasons and finding peak demand periods, to inform energy planning in Egypt.",
+  "exp-0-b5": "Build the frontend of <strong>Technology 92 Desk</strong>, a bilingual multi-tenant helpdesk, with <strong>Next.js</strong> and <strong>TypeScript</strong>. <a href=\"#project-desk\">See the project</a>."
 },
   ar: {
   "brand-name": "يوسف أشرف النجار",
@@ -811,10 +936,10 @@ const TRANSLATIONS = {
   "nav-recommendations": "<span class=\"nav-num\">٠٦</span>التوصيات",
   "nav-cli": "<span class=\"cmd-icon\">&gt;_</span> الطرفية",
   "nav-hire": "وظّفني",
-  "hero-pulse": "<span class=\"pulse-dot\"></span> متاح للعمل الفوري &bull; ديف أوبس &bull; القاهرة، مصر",
+  "hero-pulse": "<span class=\"pulse-dot\"></span> مهندس دعم فني في Technology 92 &bull; الجيزة، مصر",
   "hero-gpa": "مرتبة الشرف الأولى (معدل ٣.٩٥ / ٤.٠٠)",
   "hero-title": "بناء وإدارة البنية السحابية بأعلى كفاءة، <span class=\"gradient-text\">دون توقف</span>، وبأتمتة دقيقة.",
-  "hero-subtitle": "أنا <strong>يوسف أشرف النجار</strong> &mdash; مهندس <strong>ديف أوبس وبنية سحابية</strong> خريج جامعة النيل بمرتبة الشرف الأولى. بخبرة عملية في شركة <strong>فاليو (Valeo)</strong> ومبادرة <strong>رواد مصر الرقمية (DEPI)</strong>، أقوم بأتمتة خطوط النشر، وإدارة مجموعات الحاويات، وهندسة البنية ككود لضمان أقصى درجات الاستقرار والموثوقية السحابية.",
+  "hero-subtitle": "أنا <strong>يوسف أشرف النجار</strong> &mdash; مهندس <strong>ديف أوبس وبنية سحابية</strong> خريج جامعة النيل بمرتبة الشرف الأولى. أدعم حالياً عمليات نشر Laravel وخدمات AWS وإدارة الخوادم في <strong>Technology 92</strong>، وسبق لي أتمتة خطوط CI/CD في <strong>فاليو (Valeo)</strong>، مع خبرة في إدارة الحاويات وهندسة البنية ككود.",
   "hero-btn-resume": "استعراض السيرة الذاتية الرسمية (PDF) ↗",
   "hero-btn-preview": "معاينة في النافذة",
   "hero-btn-download": "تحميل PDF",
@@ -824,16 +949,16 @@ const TRANSLATIONS = {
   "hero-stat-4-label": "المعدل التراكمي (مرتبة الشرف الأولى)",
   "about-tag": "٠١ // الملف الهندسي والرؤية",
   "about-title": "الربط المتكامل بين التطوير والعمليات السحابية",
-  "about-desc": "بخبرة عملية وتدريب في كبرى الشركات مثل <strong>فاليو (Valeo)</strong> والمبادرات الحكومية مثل <strong>رواد مصر الرقمية (DEPI)</strong>، وتفوق أكاديمي بمرتبة الشرف الأولى من جامعة النيل، أحوّل عمليات النشر اليدوية إلى منصات سحابية مؤتمتة وموثوقة وقابلة للمراقبة.",
+  "about-desc": "بخبرة عملية في <strong>Technology 92</strong> و<strong>فاليو (Valeo)</strong>، وتدريب ضمن مبادرة <strong>رواد مصر الرقمية (DEPI)</strong>، وتفوق أكاديمي بمرتبة الشرف الأولى من جامعة النيل، أحوّل عمليات النشر اليدوية إلى منصات سحابية مؤتمتة وموثوقة وقابلة للمراقبة.",
   "bento-role": "مهندس ديف أوبس وبنية سحابية",
   "bento-based-lbl": "المقر",
   "bento-based-val": "السادس من أكتوبر، الجيزة / القاهرة، مصر",
   "bento-edu-lbl": "التعليم",
   "bento-edu-val": "جامعة النيل (دفعة ٢٠٢٥)",
   "bento-lang-lbl": "اللغات",
-  "bento-lang-val": "العربية (اللغة الأم) &bull; الإنجليزية (طلاقة كاملة)",
-  "bento-avail-lbl": "الحالة الوظيفية",
-  "bento-avail-val": "متاح للتوظيف الفوري بدوام كامل",
+  "bento-lang-val": "العربية (اللغة الأم) &bull; الإنجليزية (مستوى مهني، EF SET C1)",
+  "bento-avail-lbl": "الموقف من التجنيد",
+  "bento-avail-val": "أدى الخدمة (ديسمبر ٢٠٢٦)",
   "bento-acad-title": "جامعة النيل &mdash; مرتبة الشرف الأولى",
   "pillar-1-title": "معمارية السحابة وإدارة كوبرنيتس",
   "pillar-2-title": "خطوط النشر المؤتمتة والبنية ككود",
@@ -877,7 +1002,6 @@ const TRANSLATIONS = {
   "lab-2-title": "ملفات كوبرنيتس وهندسة العناقيد السحابية",
   "lab-2-desc": "ملفات كوبرنيتس بأنماط إنتاجية تغطي Deployments و StatefulSets ووحدات التخزين المستمر وتوجيه Ingress ونماذج صلاحيات RBAC.",
   "lab-3-tag": "برمجة &bull; أتمتة العمليات",
-  "lab-3-badge": "أتمتة فاليو",
   "lab-3-title": "لوحة قياس مؤشرات الأداء وأتمتة العمليات",
   "lab-3-desc": "سكربتات مؤتمتة لإعداد التقارير ومتابعة سلامة المهام ونماذج القياس وفرت على قادة الفرق في فاليو أكثر من ٤ ساعات أسبوعياً.",
   "exp-tag": "٠٣ // المسار المهني والخبرات",
@@ -955,22 +1079,19 @@ const TRANSLATIONS = {
   "skill-16-desc": "إشراف لحظي عبر Socket.IO، واجهات Express REST، وربط الواجهات الحديثة.",
   "certs-tag": "٠٥ // الاعتمادات والتكريمات الأكاديمية",
   "certs-title": "الشهادات والاعتمادات الرسمية",
-  "certs-desc": "شهادات معتمدة للكفاءة التقنية، وبرامج تدريب حكومية متقدمة، وتفوق أكاديمي موثق.",
-  "cert-valeo-org": "شركة فاليو &bull; قطاع نظم المعلومات والاتصالات (GISACC)",
+  "certs-desc": "اختر أي شهادة لعرضها بالحجم الكامل. وعند توفر التحقق الإلكتروني، ينقلك الرابط مباشرة إلى صفحة الجهة المانحة.",
+  "cert-valeo-org": "شركة فاليو &bull; قسم GISACC",
   "cert-valeo-title": "شهادة تدريب مهندس ديف أوبس",
-  "cert-valeo-desc": "مُنحت لإنجاز أتمتة CI/CD بنجاح، وتوحيد إعدادات أكثر من ٢٠٠ خادم عبر Ansible، وتطبيق حاويات Docker خلال صيف ٢٠٢٤.",
+  "cert-valeo-desc": "مُنحت لإتمام برنامج التدريب الصيفي في فاليو. شمل عملي أتمتة CI/CD، واستخدام Ansible على أكثر من ٢٠٠ جهاز، وبناء صور Docker.",
   "cert-depi-org": "وزارة الاتصالات وتكنولوجيا المعلومات المصرية",
-  "cert-depi-title": "دبلومة هندسة الديف أوبس (DEPI)",
-  "cert-depi-desc": "برنامج تدريبي عملي مكثف يغطي AWS وكوبرنيتس و Terraform كبنية ككود و Jenkins و Ansible ومراقبة Prometheus/Grafana.",
-  "cert-kk-org": "منصة كود كلاود (KodeKloud)",
+  "cert-depi-title": "شهادة مهندس ديف أوبس (DEPI)",
+  "cert-depi-desc": "مبادرة رواد مصر الرقمية. تدريب عملي على AWS و Docker و Kubernetes و Ansible و Terraform و Jenkins و Prometheus/Grafana.",
+  "cert-kk-org": "KodeKloud",
   "cert-kk-title": "أساسيات هندسة الديف أوبس (DevOps)",
-  "cert-kk-desc": "إتقان ثقافة الديف أوبس، وخطوط التسليم المستمر، وممارسات البنية التحتية الرشيقة، ومقاييس الأتمتة السحابية.",
-  "cert-dean-org": "جامعة النيل &bull; شرف العميد الأكاديمي",
-  "cert-dean-title": "شهادة قائمة العميد للتميز والتفوق الأكاديمي",
-  "cert-dean-desc": "مُنحت من د. أحمد المهدي، عميد كلية تكنولوجيا المعلومات وعلوم الحاسب، للتفوق الأكاديمي والترتيب الأول.",
-  "cert-photo-org": "جامعة النيل &bull; عمادة كلية إدارة الأعمال",
-  "cert-photo-title": "المركز الأول &mdash; مسابقة التصوير الفوتوغرافي الرسمية",
-  "cert-photo-desc": "جائزة خاصة من د. حسن علي تقديراً للرؤية الإبداعية، والدقة، والتميز في التكوين البصري.",
+  "cert-kk-desc": "أساس قوي في مبادئ الديف أوبس والأتمتة وممارسات LEAN والمقاييس الرئيسية.",
+  "cert-dean-org": "جامعة النيل &bull; كلية تكنولوجيا المعلومات وعلوم الحاسب",
+  "cert-dean-title": "تكريم العميد للتفوق الأكاديمي المتميز",
+  "cert-dean-desc": "مُنح من د. أحمد المهدي، عميد كلية تكنولوجيا المعلومات وعلوم الحاسب، عن فصل ربيع ٢٠٢٤.",
   "recs-tag": "٠٦ // توصيات القادة والمهندسين (LinkedIn)",
   "recs-title": "شهادات وتوصيات القادة وزملاء العمل",
   "recs-desc": "آراء وتوصيات مباشرة من مديري المباشر، ومؤسسي شركات، وأعضاء هيئة التدريس بجامعة النيل، ومهندسي البرمجيات عبر LinkedIn.",
@@ -997,7 +1118,109 @@ const TRANSLATIONS = {
   "contact-phone-title": "الهاتف والواتساب",
   "contact-loc-title": "الموقع والجاهزية للانتقال",
   "contact-loc-val": "السادس من أكتوبر، الجيزة / القاهرة، مصر &bull; متاح للعمل المكتبي، الهجين، عن بعد، والانتقال الدولي",
-  "view-full-resume-btn": "استعراض السيرة الذاتية الرسمية (PDF)"
+  "view-full-resume-btn": "استعراض السيرة الذاتية الرسمية (PDF)",
+  "bento-now": "حالياً: مهندس دعم فني في Technology 92 (حلول سحابية)، الرياض، عن بعد.",
+  "proj-live": "الموقع المباشر ↗",
+  "exp-0-b1": "دعم موظفي الشركة في مشكلات تسجيل الدخول والوصول إلى الأنظمة، ورفع الأعطال إلى الفريق المسؤول في <strong>ملخصات واضحة مرتبة حسب الأولوية</strong>.",
+  "exp-0-b2": "مراقبة الخوادم والشبكات واتصال VPN، وفرز أخطاء التطبيقات في <strong>Laravel Nightwatch</strong> حسب التأثير على المستخدم والبيئة وأولوية العمل.",
+  "exp-0-b3": "دعم عمليات نشر Laravel وخدمات <strong>AWS</strong> وإدارة الخوادم عبر <strong>Laravel Forge</strong>، واكتشاف ترحيل قاعدة بيانات مفقود في بيئة الاختبار قبل الإطلاق.",
+  "exp-0-b4": "فحص مشكلات تجربة المستخدم والتشغيل في موقع الشركة ولوحة التحكم، وتسليم <strong>تقرير تحسين مكتوب</strong> بتوصيات مرتبة حسب الأولوية.",
+  "exp-0-role": "مهندس دعم فني",
+  "exp-0-comp": "Technology 92 (حلول سحابية) &bull; الرياض، السعودية (عن بعد)",
+  "exp-0-date": "١٢/٢٠٢٦ &ndash; الآن",
+  "res-1": "تقليص حجم صورة خدمة Go من ١ جيجابايت إلى ٢٤٫٥ ميجابايت",
+  "res-1-src": "مستودع Go + Redis ↗",
+  "res-2": "جهاز بقيت متاحة عبر اتصال SSH آمن ومستمر",
+  "res-2-src": "فاليو، ٢٠٢٤ ↑",
+  "res-3": "انخفاض في أخطاء مزامنة المستودعات عبر Ansible و Nexus",
+  "res-3-src": "فاليو، ٢٠٢٤ ↑",
+  "res-4": "تحسن في كفاءة تتبع الأخطاء بعد توحيد أدوار CI",
+  "res-4-src": "فاليو، ٢٠٢٤ ↑",
+  "res-5": "انخفاض في التدخل اليدوي في بناء صور Docker",
+  "res-5-src": "فاليو، ٢٠٢٤ ↑",
+  "res-6": "انخفاض في إعداد التقارير يدوياً، مع توفير أكثر من ٤ ساعات أسبوعياً لقادة الفرق",
+  "res-6-src": "مستودع PM-Organizer ↗",
+  "res-title": "النتائج بالأرقام",
+  "res-desc": "كل رقم مرتبط بالوظيفة أو المستودع الذي جاء منه.",
+  "cert-view": "عرض الشهادة",
+  "cert-verify": "تحقق ↗",
+  "cert-routedip-org": "أكاديمية Route",
+  "cert-routedip-title": "دبلومة الديف أوبس (قيد الدراسة)",
+  "cert-routedip-desc": "برنامج عملي لمدة ٦ أشهر في Linux و Docker و Kubernetes و Helm و AWS و Terraform و CI/CD و GitOps و DevSecOps.",
+  "cert-route-org": "Route Up",
+  "cert-route-title": "تصميم الأنظمة: بناء أنظمة قابلة للتوسع",
+  "cert-route-desc": "دورة قصيرة في تصميم الأنظمة القابلة للتوسع، مع إتمام الدروس والتمارين العملية والاختبار النهائي.",
+  "cert-kkdocker-org": "KodeKloud",
+  "cert-kkdocker-title": "دورة Docker للمبتدئين",
+  "cert-kkdocker-desc": "أساسيات Docker: تشغيل الحاويات، وبناء الصور، والشبكات، والتخزين، و Docker Compose.",
+  "cert-kk12-org": "KodeKloud",
+  "cert-kk12-title": "تطبيق العوامل الاثني عشر (12 Factor App)",
+  "cert-kk12-desc": "منهجية العوامل الاثني عشر لبناء تطبيقات سحابية قابلة للنقل والتوسع.",
+  "cert-kkpre-org": "KodeKloud",
+  "cert-kkpre-title": "دورة المتطلبات الأساسية للديف أوبس",
+  "cert-kkpre-desc": "الأساسيات اللازمة لأدوات الديف أوبس: Linux والشبكات وأساسيات التطبيقات.",
+  "cert-iti-org": "معهد تكنولوجيا المعلومات &bull; مهارة تك",
+  "cert-iti-title": "أساسيات قواعد البيانات",
+  "cert-iti-desc": "دورة من منصة معهد تكنولوجيا المعلومات تغطي المفاهيم الأساسية لقواعد البيانات.",
+  "cert-efset-org": "EF SET",
+  "cert-efset-title": "شهادة اللغة الإنجليزية: مستوى C1 متقدم",
+  "cert-efset-desc": "النتيجة الإجمالية ٦٣/١٠٠. الاستماع ٦٧ (C1) والقراءة ٥٨ (B2).",
+  "cert-ugrf25-org": "جامعة النيل &bull; منتدى أبحاث الطلاب التاسع عشر",
+  "cert-ugrf25-title": "المركز الأول: تطبيق محادثة متعدد العملاء",
+  "cert-ugrf25-desc": "المركز الأول في المنتدى ضمن فريق من خمسة أعضاء عن تطبيق محادثة متعدد العملاء.",
+  "cert-ugrf24-org": "جامعة النيل &bull; منتدى أبحاث الطلاب السابع عشر",
+  "cert-ugrf24-title": "المركز الرابع: الجبر الخطي في معالجة الصور الرقمية",
+  "cert-ugrf24-desc": "المركز الرابع ضمن فريق من ستة أعضاء عن بحث حول دور الجبر الخطي في معالجة الصور الرقمية.",
+  "cf-all": "الكل",
+  "cf-devops": "ديف أوبس وسحابة",
+  "cf-software": "برمجيات وأنظمة",
+  "cf-honors": "جوائز وتكريمات",
+  "cf-language": "لغات",
+  "cert-prev": "السابقة",
+  "cert-next": "التالية",
+  "cert-open": "فتح بالحجم الكامل ↗",
+  "contact-badge": "<span class=\"pulse-dot\"></span> متاح لفرص الديف أوبس والحوسبة السحابية",
+  "contact-sub": "أعمل حالياً في دعم العمليات السحابية في Technology 92، ومهتم بأدوار الديف أوبس والبنية السحابية. إذا كانت لديك وظيفة متاحة أو بنية تحتية تحتاج إلى تحسين أو خط CI/CD للنقاش، تواصل معي.",
+  "footer-links": "كل روابطي",
+  "lk-pitch": "أؤتمت عمليات النشر، وأدير البنية السحابية، وأحافظ على قابلية مراقبة الأنظمة.",
+  "lk-portfolio": "استعرض أعمالي",
+  "lk-wa": "راسلني على واتساب",
+  "lk-cv": "حمّل سيرتي الذاتية (PDF)",
+  "lk-pro": "الحسابات المهنية",
+  "lk-work": "أعمال مختارة",
+  "lk-exam": "منصة التقييم والمراقبة (مباشر)",
+  "lk-eks": "خدمات مصغرة على AWS EKS",
+  "lk-go": "تطبيق Go و Redis على Kubernetes",
+  "lk-certs": "الشهادات والجوائز",
+  "lk-contact": "التواصل",
+  "extra-photo-title": "عين إبداعية",
+  "extra-photo-desc": "المركز الأول في مسابقة التصوير الفوتوغرافي بجامعة النيل (٠٨/٢٠٢٣)، تقديراً للتكوين البصري والدقة.",
+  "extra-teach-title": "الشرح والتواصل",
+  "extra-teach-desc": "قدّمت ورش عمل تطبيقية عن الحاويات وتفرع Git وخطوط CI/CD في مركز رواد الأعمال STEM.",
+  "extra-team-title": "العمل الجماعي",
+  "extra-team-desc": "المركز الأول (٢٠٢٥) والمركز الرابع (٢٠٢٤) في منتدى الأبحاث بجامعة النيل، وكلاهما ضمن فريق.",
+  "extra-title": "ما وراء الهندسة",
+  "extra-desc": "المهارات الإبداعية والشخصية التي أضيفها إلى مهاراتي التقنية.",
+  "contact-biz-title": "واتساب الأعمال",
+  "proj-0-badge": "Technology 92 &bull; قيد التطوير",
+  "proj-0-date": "١٢/٢٠٢٦ &ndash; الآن",
+  "proj-0-title": "Technology 92 Desk: نظام تذاكر متعدد الشركات",
+  "proj-0-summary": "نظام تذاكر دعم ثنائي اللغة يتيح لكل شركة إدارة أقسامها وموظفيها ومواعيد الرد الخاصة بها. أطوّر الواجهة الأمامية وأختبر المنتج ضمن فريق هندسي صغير.",
+  "proj-0-h1": "تطوير قائمة التذاكر ولوحة المراحل بالسحب والإفلات وصفحة التذكرة ولوحة المؤشرات والإعدادات",
+  "proj-0-h2": "بالعربية (من اليمين لليسار) والإنجليزية، بالوضعين الفاتح والداكن، على الكمبيوتر والموبايل",
+  "proj-0-h3": "إضافة مزايا خلفية مع اختباراتها: تنبيهات المواعيد وصلاحيات الأدوار وتتبع الوقت",
+  "proj-0-private": "مشروع خاص بالشركة",
+  "proj-1-h4": "خط CI عبر GitHub Actions يشمل الاختبارات وبناء Docker وفحص الصورة بأداة Trivy",
+  "lab-4-tag": "CI/CD &bull; Kubernetes",
+  "lab-4-title": "تطبيق Flask من الـ commit إلى Kubernetes",
+  "lab-4-desc": "خط GitHub Actions يشغّل اختبارات Pytest، ثم يبني صورة Docker وينشرها، ثم ينشر التطبيق على عنقود Kubernetes محلي عبر self-hosted runner.",
+  "lab-5-tag": "Python &bull; Docker",
+  "lab-5-title": "أداة التحقق من عملات ملفات CSV",
+  "lab-5-desc": "أداة سطر أوامر بدون مكتبات خارجية ترفض الصفوف الناقصة والعملات غير المدعومة، ثم تكتب تقرير JSON. تعمل بمستخدم غير root ولها اختبارات وحدات.",
+  "lab-6-tag": "تحليل بيانات",
+  "lab-6-title": "تحليل استهلاك الكهرباء",
+  "lab-6-desc": "بحث جماعي على بيانات عدادات ذكية كل نصف ساعة، يقارن بين الفصول ويحدد فترات ذروة الطلب، لدعم تخطيط الطاقة في مصر.",
+  "exp-0-b5": "تطوير واجهة <strong>Technology 92 Desk</strong>، وهو نظام تذاكر ثنائي اللغة ومتعدد الشركات، باستخدام <strong>Next.js</strong> و<strong>TypeScript</strong>. <a href=\"#project-desk\">عرض المشروع</a>."
 }
 };
 
@@ -1075,4 +1298,73 @@ function initResumeTabs() {
       paneText.style.display = 'block';
     });
   }
+}
+
+/* ==========================================================================
+   Certificates: category filter and full-size viewer
+   ========================================================================== */
+function initCertificates() {
+  const cards = [...document.querySelectorAll('.cert-card')];
+  const filters = document.querySelectorAll('[data-cert-filter]');
+  const dialog = document.getElementById('modal-cert');
+  if (!cards.length || !dialog) return;
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.certFilter;
+      filters.forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      cards.forEach(card => {
+        card.hidden = filter !== 'all' && card.dataset.category !== filter;
+      });
+    });
+  });
+
+  const el = id => document.getElementById(id);
+  const img = el('cert-modal-img');
+  const text = (card, selector) => card.querySelector(selector)?.textContent || '';
+  let current = null;
+
+  // Previous/Next move through the certificates visible under the active filter
+  const viewable = () => cards.filter(card => card.dataset.full && !card.hidden);
+
+  function show(card) {
+    current = card;
+    const title = text(card, '.cert-name');
+    el('cert-modal-org').textContent = text(card, '.cert-org');
+    el('cert-modal-title').textContent = title;
+    el('cert-modal-desc').textContent = text(card, '.cert-desc');
+    el('cert-modal-date').textContent = text(card, '.cert-date');
+    el('cert-modal-id').textContent = text(card, '.cert-id');
+    img.src = card.dataset.full;
+    img.alt = title;
+    el('cert-modal-open').href = card.dataset.full;
+
+    const verify = card.querySelector('.cert-verify-link');
+    el('cert-modal-verify').hidden = !verify;
+    if (verify) el('cert-modal-verify').href = verify.href;
+
+    const single = viewable().length < 2;
+    el('cert-prev').hidden = single;
+    el('cert-next').hidden = single;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function step(delta) {
+    const list = viewable();
+    show(list[(list.indexOf(current) + delta + list.length) % list.length]);
+  }
+
+  cards.forEach(card => {
+    card.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => show(card)));
+  });
+  el('cert-prev').addEventListener('click', () => step(-1));
+  el('cert-next').addEventListener('click', () => step(1));
+  dialog.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const forward = (e.key === 'ArrowRight') !== (document.documentElement.dir === 'rtl');
+    step(forward ? 1 : -1);
+  });
 }
